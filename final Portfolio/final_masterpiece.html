@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaron Amini | Front-End Developer & BCA Scholar</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* =========================================================
+       THEME VARIABLES - MERGING ROYAL NAVY & GOLDENROD LUXURY
+       ========================================================= */
+    :root {
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-accent: 'Cinzel', serif;
+      --font-code: 'JetBrains Mono', monospace;
+
+      /* Gold & Goldenrod Palette (Inspired by my_profile.html) */
+      --gold-primary: #f59e0b;
+      --gold-deep: #b45309;
+      --gold-light: #fde68a;
+      --gold-bright: #ffd700;
+      --goldenrod: #daa520;
+      --gold-glow: rgba(218, 165, 32, 0.4);
+      --gold-gradient: linear-gradient(135deg, #ffd700 0%, #f59e0b 60%, #b45309 100%);
+      --gold-subtle-border: rgba(218, 165, 32, 0.35);
+
+      /* Dark Imperial Theme (Default) */
+      --bg-canvas: #070b14;
+      --bg-surface: #0e1526;
+      --bg-surface-elevated: #141d33;
+      --bg-header: #0a0f1c;
+      --text-heading: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #1e293b;
+      --border-accent: rgba(218, 165, 32, 0.4);
+
+      /* Card Shadows */
+      --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+      --shadow-gold-halo: 0 0 25px rgba(218, 165, 32, 0.35);
+      --badge-bg: rgba(218, 165, 32, 0.12);
+      --badge-text: #fbbf24;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #f6f3ee;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #faf7f2;
+      --bg-header: #141b2b;
+      --text-heading: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-subtle: #e5dec9;
+      --border-accent: #daa520;
+
+      --shadow-card: 0 10px 30px -5px rgba(218, 165, 32, 0.15), 0 4px 12px rgba(0,0,0,0.04);
+      --shadow-gold-halo: 0 0 20px rgba(218, 165, 32, 0.3);
+      --badge-bg: #fef3c7;
+      --badge-text: #92400e;
+    }
+
+    /* =========================================================
+       BASE RESETS & TRANSITIONS
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
+      line-height: 1.6;
+      padding: 24px 16px;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(218, 165, 32, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Container */
+    .master-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 2.25fr) minmax(320px, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* =========================================================
+       LEFT COLUMN (MAIN PORTFOLIO CARD)
+       ========================================================= */
+    .portfolio-main {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      border: 1px solid var(--border-accent);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--bg-header);
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 2px solid var(--border-accent);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title .gold-accent {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
+    }
+
+    .nav-links-wrap {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      position: relative;
+      padding: 6px 2px;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold-bright);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold-gradient);
+      box-shadow: 0 0 8px var(--gold-primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Golden Theme Toggle */
+    .btn-theme-toggle {
+      background: rgba(218, 165, 32, 0.15);
+      border: 1.5px solid var(--gold-primary);
+      color: var(--gold-bright);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      box-shadow: 0 0 10px rgba(218, 165, 32, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-theme-toggle:hover {
+      background: rgba(218, 165, 32, 0.3);
+      transform: rotate(20deg) scale(1.08);
+    }
+
+    .btn-contact-gold {
+      background: var(--gold-gradient);
+      color: #000000 !important;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      padding: 8px 22px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+      transition: background .3s, transform .15s, box-shadow .3s;
+    }
+
+    .btn-contact-gold:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-contact-gold:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================
+       HERO SECTION - ROYAL GOLDEN BANNER
+       ========================================================= */
+    .hero-banner {
+      padding: 44px 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-elevated) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    /* Golden Endeavour Pill */
+    .endeavour-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border-accent);
+      padding: 5px 14px;
+      border-radius: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      box-shadow: 0 0 12px rgba(218, 165, 32, 0.15);
+    }
+
+    .pulse-gold {
+      width: 8px;
+      height: 8px;
+      background-color: var(--gold-primary);
+      border-radius: 50%;
+      animation: goldPulse 2s infinite;
+    }
+
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .hero-greeting {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Radiant Golden Headline (From Aaron's .glow) */
+    .hero-name {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-name .gold-glow-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.4));
+    }
+
+    .hero-subheading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Start & End Year Badges (From Aaron's my_profile.html) */
+    .year-timeline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      font-family: var(--font-code);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .hero-description {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 530px;
+      margin-bottom: 26px;
+    }
+
+    /* Tactile Golden Buttons (Aaron's transition & hover logic) */
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold-primary {
+      background: var(--gold-gradient);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 11px 26px;
+      border-radius: 24px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+      border: none;
+      cursor: pointer;
+      transition: background .3s, transform .15s, box-shadow .3s;
+    }
+
+    .btn-gold-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-gold-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-gold-outline {
+      background: transparent;
+      color: var(--gold-primary);
+      border: 2px solid var(--gold-primary);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 24px;
+      border-radius: 24px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background .3s, transform .15s, box-shadow .3s;
+    }
+
+    .btn-gold-outline:hover {
+      background: rgba(218, 165, 32, 0.15);
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(218, 165, 32, 0.25);
+    }
+
+    .btn-gold-outline:active {
+      transform: scale(0.95);
+    }
+
+    /* Golden Portrait Halo Frame */
+    .hero-avatar-box {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .avatar-halo-ring {
+      width: 195px;
+      height: 195px;
+      border-radius: 50%;
+      padding: 5px;
+      background: var(--gold-gradient);
+      box-shadow: var(--shadow-gold-halo), 0 0 40px rgba(245, 158, 11, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-halo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 12%;
+      border-radius: 50%;
+      border: 3px solid var(--bg-surface);
+      display: block;
+    }
+
+    .avatar-gold-tag {
+      position: absolute;
+      bottom: -6px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       SECTION STYLES
+       ========================================================= */
+    .section-block {
+      padding: 34px 38px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+
+    .section-title-gold {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title-gold .gold-bar {
+      width: 4px;
+      height: 22px;
+      background: var(--gold-gradient);
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--gold-primary);
+    }
+
+    /* =========================================================
+       SKILLS CLUSTER - GOLDEN BORDERS & HOVER GLOW
+       ========================================================= */
+    .skills-shelf {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 12px;
+    }
+
+    .skill-cube {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 8px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: background .3s, transform .15s, box-shadow .3s, border-color .3s;
+    }
+
+    .skill-cube:hover {
+      transform: scale(1.06) translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+      background: var(--bg-surface-elevated);
+    }
+
+    .skill-cube:active {
+      transform: scale(0.96);
+    }
+
+    .skill-cube img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .skill-cube span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    /* =========================================================
+       PROJECTS SHOWCASE - FEATURING LIVE INTERACTIVITY
+       ========================================================= */
+    .projects-shelf {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gold-project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background .3s, transform .15s, box-shadow .3s, border-color .3s;
+    }
+
+    .gold-project-card:hover {
+      transform: scale(1.03) translateY(-5px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 12px 30px rgba(218, 165, 32, 0.25);
+    }
+
+    .project-hero-canvas {
+      height: 145px;
+      background: #090e18;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-hero-canvas svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .project-meta-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .project-summary {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .project-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tech-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 6px;
+    }
+
+    .pill-html { background: rgba(220, 38, 38, 0.15); color: #f87171; border: 1px solid rgba(220, 38, 38, 0.3); }
+    .pill-css { background: rgba(2, 132, 199, 0.15); color: #38bdf8; border: 1px solid rgba(2, 132, 199, 0.3); }
+    .pill-js { background: rgba(217, 119, 6, 0.18); color: #fbbf24; border: 1px solid rgba(217, 119, 6, 0.35); }
+
+    .project-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+
+    .btn-proj-action {
+      background: transparent;
+      border: none;
+      color: var(--gold-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-proj-action:hover {
+      color: var(--gold-bright);
+      transform: translateX(3px);
+    }
+
+    .btn-proj-action.github-link {
+      color: var(--text-muted);
+    }
+
+    .btn-proj-action.github-link:hover {
+      color: var(--text-heading);
+    }
+
+    /* =========================================================
+       FOOTER - ROYAL GOLD & NAVY
+       ========================================================= */
+    .portfolio-footer {
+      background: var(--bg-header);
+      color: #ffffff;
+      padding: 28px 38px;
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 2px solid var(--border-accent);
+    }
+
+    .footer-left h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .footer-left p {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .footer-contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-btn-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .footer-btn-link:hover {
+      color: var(--gold-bright);
+      transform: translateX(4px);
+    }
+
+    .footer-btn-link i {
+      width: 16px;
+      color: var(--gold-primary);
+    }
+
+    /* =========================================================
+       RIGHT COLUMN: EDUCATION, CERTIFICATIONS, RESUME
+       ========================================================= */
+    .sidebar-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .royal-side-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform .15s, box-shadow .3s;
+    }
+
+    .royal-side-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(218, 165, 32, 0.15);
+    }
+
+    .side-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .side-card-title .gold-accent-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-primary);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold-primary);
+    }
+
+    /* Education Node */
+    .edu-journey-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .edu-journey-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .gold-circle-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(218, 165, 32, 0.15);
+      border: 1.5px solid var(--gold-primary);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(218, 165, 32, 0.2);
+    }
+
+    .edu-content h5 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-heading);
+    }
+
+    .edu-content .degree {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 1px 0;
+    }
+
+    .edu-content .location {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .edu-content .year-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #60a5fa;
+      background: rgba(37, 99, 235, 0.1);
+      padding: 1px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    /* Certifications List */
+    .cert-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cert-list-gold {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cert-item-gold {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .cert-item-gold::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      box-shadow: 0 0 6px var(--gold-primary);
+    }
+
+    .cert-item-gold strong {
+      font-size: 12.5px;
+      color: var(--text-heading);
+      display: block;
+      line-height: 1.35;
+    }
+
+    .cert-item-gold span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Resume Card */
+    .btn-download-cv-gold {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--gold-gradient);
+      color: #0b0f19;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+      transition: background .3s, transform .15s, box-shadow .3s;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+    }
+
+    .btn-download-cv-gold:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 24px rgba(255, 215, 0, 0.5);
+    }
+
+    .btn-download-cv-gold:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================================
+       INTERACTIVE CALCULATOR MODAL (AARON'S EXACT ENGINE)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.75);
+      backdrop-filter: blur(5px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .calc-gold-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--gold-primary);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 0 35px rgba(218, 165, 32, 0.35);
+      overflow: hidden;
+      animation: modalSlide 0.25s ease-out;
+    }
+
+    @keyframes modalSlide {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .calc-modal-top {
+      background: var(--bg-header);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-accent);
+    }
+
+    .calc-modal-top h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .btn-close-calc {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .btn-close-calc:hover {
+      color: #ef4444;
+    }
+
+    .calc-lcd {
+      background: #060911;
+      color: #ffd700;
+      font-family: var(--font-code);
+      font-size: 26px;
+      font-weight: 700;
+      padding: 18px 20px;
+      text-align: right;
+      letter-spacing: 1.5px;
+      overflow-x: auto;
+      border-bottom: 2px solid var(--border-subtle);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 18px;
+      background: var(--bg-surface);
+    }
+
+    .calc-btn {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-heading);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 14px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .2s, transform .1s, box-shadow .2s;
+    }
+
+    .calc-btn:hover {
+      background: rgba(218, 165, 32, 0.2);
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+      transform: scale(1.05);
+    }
+
+    .calc-btn:active {
+      transform: scale(0.95);
+    }
+
+    .calc-btn.op {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+    }
+
+    .calc-btn.del-btn {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    .calc-btn.eq-btn {
+      background: var(--gold-gradient);
+      color: #000000;
+      border: none;
+      grid-column: span 2;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       GOLDEN TOAST SYSTEM
+       ========================================================= */
+    .gold-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0c1222;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border-left: 4px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+    }
+
+    .gold-toast.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 1080px) {
+      .master-container {
+        grid-template-columns: 1fr;
+      }
+      .skills-shelf {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .projects-shelf {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 10px 8px;
+      }
+      .navbar {
+        padding: 14px 18px;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-links-wrap {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .hero-banner {
+        flex-direction: column-reverse;
+        padding: 26px 18px;
+        text-align: center;
+      }
+      .hero-subheading {
+        justify-content: center;
+      }
+      .hero-cta-group {
+        justify-content: center;
+      }
+      .skills-shelf {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .projects-shelf {
+        grid-template-columns: 1fr;
+      }
+      .section-block {
+        padding: 24px 18px;
+      }
+      .portfolio-footer {
+        padding: 24px 18px;
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-contact-items {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="master-container">
+
+    <!-- LEFT COLUMN: MAIN PORTFOLIO -->
+    <main class="portfolio-main">
+
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <a href="#" class="brand-title">
+          <span>MR AARON</span>
+          <span class="gold-accent">AMINI</span>
+        </a>
+
+        <nav class="nav-links-wrap">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#certification" class="nav-link">Certification</a>
+          <a href="#resume" class="nav-link">Resume</a>
+        </nav>
+
+        <div class="nav-controls">
+          <button class="btn-theme-toggle" id="themeBtn" title="Toggle Gold/Dark Theme">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <a href="#contact" class="btn-contact-gold">
+            <i class="fa-solid fa-bolt"></i> Contact
+          </a>
+        </div>
+      </header>
+
+      <!-- HERO BANNER -->
+      <section class="hero-banner" id="home">
+        <div class="hero-content">
+          <div class="endeavour-pill">
+            <span class="pulse-gold"></span>
+            <span>GOAL &amp; CURRENT ENDEAVOURS &bull; BCA FINAL YEAR</span>
+          </div>
+
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1 class="hero-name">
+            <span class="gold-glow-text">Aaron Amini</span>
+          </h1>
+
+          <div class="hero-subheading">
+            <span>BCA Scholar</span>
+            <span class="year-timeline-pill">
+              <i class="fa-regular fa-calendar-check"></i> 2024 &ndash; 2027
+            </span>
+            <span>&bull;</span>
+            <span style="color: var(--gold-primary);">Aspiring Front-End Developer</span>
+          </div>
+
+          <p class="hero-description">
+            I craft modern, responsive websites and interactive web applications using clean HTML, CSS, JavaScript, and data visualization tools. Actively seeking new opportunities to build remarkable digital experiences.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn-gold-primary">
+              <i class="fa-solid fa-code"></i> View My Projects
+            </a>
+            <a href="Aaron_Amini_CV_With_Photo_Placeholder.pdf" target="_blank" class="btn-gold-outline" onclick="showGoldToast('Opening Aaron Amini CV (PDF)...')">
+              <i class="fa-solid fa-file-pdf"></i> Download Resume
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-avatar-box">
+          <div class="avatar-halo-ring">
+            <img src="aa.jpeg" alt="Aaron Amini">
+            <div class="avatar-gold-tag">
+              <i class="fa-solid fa-crown" style="color: #ffd700;"></i> Front-End Dev
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section class="section-block" id="skills">
+        <div class="section-heading-row">
+          <h2 class="section-title-gold">
+            <span class="gold-bar"></span> My Technical Arsenal
+          </h2>
+          <span style="font-size: 12px; color: var(--gold-primary); font-weight: 700;">
+            9 Core Proficiencies
+          </span>
+        </div>
+
+        <div class="skills-shelf">
+          
+          <div class="skill-cube" onclick="showGoldToast('HTML5: Semantic architecture, accessible forms, modern web standards.')">
+            <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5">
+            <span>HTML</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('CSS3: Flexbox, CSS Grid, keyframe animations & responsive design.')">
+            <img src="https://cdn.simpleicons.org/css/1572B6" alt="CSS3">
+            <span>CSS</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('JavaScript: ES6+, DOM manipulation, dynamic events & asynchronous logic.')">
+            <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
+            <span>JavaScript</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('Python: Scripting, algorithms, automation & computational logic.')">
+            <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python">
+            <span>Python</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('Java: OOP principles, memory management & university lab coursework.')">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+            <span>Java</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('SQL: Relational databases, table queries, joins & data normalization.')">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
+            <span>SQL</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('Git: Version control, branch workflows & repo management.')">
+            <img src="https://cdn.simpleicons.org/git/F05032" alt="Git">
+            <span>Git</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('GitHub: Open source collaboration, project hosting & portfolio deployments.')">
+            <img src="https://cdn.simpleicons.org/github/181717" alt="GitHub">
+            <span>GitHub</span>
+          </div>
+
+          <div class="skill-cube" onclick="showGoldToast('Power BI: Data modeling, KPI dashboards & business intelligence.')">
+            <img src="https://cdn.simpleicons.org/powerbi/F2C811" alt="Power BI">
+            <span>Power BI</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="section-block" id="projects">
+        <div class="section-heading-row">
+          <h2 class="section-title-gold">
+            <span class="gold-bar"></span> Featured Projects
+          </h2>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">
+            Interactive Works
+          </span>
+        </div>
+
+        <div class="projects-shelf">
+          
+          <!-- PROJECT 1: CALCULATOR -->
+          <article class="gold-project-card">
+            <div class="project-hero-canvas">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#090e18"/>
+                <rect x="95" y="16" width="130" height="148" rx="12" fill="#141d33" stroke="#daa520" stroke-width="1.5"/>
+                <rect x="107" y="28" width="106" height="32" rx="6" fill="#060911"/>
+                <text x="203" y="51" fill="#ffd700" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" text-anchor="end">42</text>
+                <g fill="#1e293b">
+                  <rect x="107" y="68" width="22" height="18" rx="4"/><rect x="135" y="68" width="22" height="18" rx="4"/><rect x="163" y="68" width="22" height="18" rx="4"/><rect x="191" y="68" width="22" height="18" rx="4" fill="#3b82f6"/>
+                  <rect x="107" y="91" width="22" height="18" rx="4"/><rect x="135" y="91" width="22" height="18" rx="4"/><rect x="163" y="91" width="22" height="18" rx="4"/><rect x="191" y="91" width="22" height="18" rx="4" fill="#3b82f6"/>
+                  <rect x="107" y="114" width="22" height="18" rx="4"/><rect x="135" y="114" width="22" height="18" rx="4"/><rect x="163" y="114" width="22" height="18" rx="4"/><rect x="191" y="114" width="22" height="18" rx="4" fill="#3b82f6"/>
+                  <rect x="107" y="137" width="50" height="18" rx="4"/><rect x="163" y="137" width="22" height="18" rx="4"/><rect x="191" y="137" width="22" height="18" rx="4" fill="#f59e0b"/>
+                </g>
+              </svg>
+            </div>
+            <div class="project-meta-body">
+              <h3 class="project-name">Calculator Project</h3>
+              <p class="project-summary">
+                A responsive arithmetic calculator built with HTML, CSS, and vanilla JavaScript. Supports keyboard inputs, real-time evaluations, and error handling.
+              </p>
+              <div class="project-pills">
+                <span class="tech-pill pill-html">HTML</span>
+                <span class="tech-pill pill-css">CSS</span>
+                <span class="tech-pill pill-js">JavaScript</span>
+              </div>
+              <div class="project-card-footer">
+                <button class="btn-proj-action" onclick="openCalcEngine()">
+                  <i class="fa-solid fa-play"></i> Live Interactive Demo
+                </button>
+                <a href="https://github.com/aaronbca25-create" target="_blank" class="btn-proj-action github-link">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: LANDING PAGE -->
+          <article class="gold-project-card">
+            <div class="project-hero-canvas">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="goldSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#090d16"/>
+                    <stop offset="60%" stop-color="#182238"/>
+                    <stop offset="100%" stop-color="#b45309"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#goldSky)"/>
+                <polygon points="0,180 80,105 160,150 250,90 320,180" fill="#0f172a" opacity="0.9"/>
+                <polygon points="60,180 150,125 220,165 300,115 320,180" fill="#070b14"/>
+                <text x="32" y="65" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16">Build Something</text>
+                <text x="32" y="85" fill="#f59e0b" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16">Great</text>
+                <rect x="32" y="102" width="76" height="20" rx="10" fill="#daa520"/>
+                <text x="70" y="115" fill="#000000" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" text-anchor="middle">Subscribe</text>
+              </svg>
+            </div>
+            <div class="project-meta-body">
+              <h3 class="project-name">Landing Page ("Honey")</h3>
+              <p class="project-summary">
+                A high-conversion product showcase landing page built with custom CSS, fluid hero banner, video player integration, and product pricing tiers.
+              </p>
+              <div class="project-pills">
+                <span class="tech-pill pill-html">HTML</span>
+                <span class="tech-pill pill-css">CSS</span>
+                <span class="tech-pill pill-js">Responsive</span>
+              </div>
+              <div class="project-card-footer">
+                <a href="Landing_page.html" target="_blank" class="btn-proj-action">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Page
+                </a>
+                <a href="https://github.com/aaronbca25-create" target="_blank" class="btn-proj-action github-link">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: TALENT UTILIZER (TU) -->
+          <article class="gold-project-card">
+            <div class="project-hero-canvas">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#090e18"/>
+                <circle cx="160" cy="72" r="38" fill="rgba(218, 165, 32, 0.12)" stroke="#daa520" stroke-width="1.5"/>
+                <g transform="translate(136, 48)">
+                  <path d="M0 0 L26 0 L26 8 L17 8 L17 46 L9 46 L9 8 L0 8 Z" fill="#2563eb"/>
+                  <path d="M22 0 L30 0 L30 32 C30 42 36 46 44 46 C52 46 58 42 58 32 L58 0 L66 0 L66 32 C66 47 56 53 44 53 C32 53 22 47 22 32 Z" fill="#ffd700"/>
+                </g>
+                <text x="160" y="135" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="15" text-anchor="middle" letter-spacing="0.5">Talent Utilizer (TU)</text>
+              </svg>
+            </div>
+            <div class="project-meta-body">
+              <h3 class="project-name">Talent Utilizer (TU)</h3>
+              <p class="project-summary">
+                A community-driven talent portal designed to empower youth aptitude, literary arts, and professional networking. Includes marquee announcements and challenge sections.
+              </p>
+              <div class="project-pills">
+                <span class="tech-pill pill-html">HTML</span>
+                <span class="tech-pill pill-css">CSS</span>
+                <span class="tech-pill pill-js">JavaScript</span>
+              </div>
+              <div class="project-card-footer">
+                <a href="talent_utiliser.html" target="_blank" class="btn-proj-action">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live App
+                </a>
+                <a href="https://github.com/aaronbca25-create" target="_blank" class="btn-proj-action github-link">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="portfolio-footer" id="contact">
+        <div class="footer-left">
+          <h4>Get In Touch</h4>
+          <p>Feel free to reach out for opportunities, collaborations or just to say hello!</p>
+        </div>
+        <div class="footer-contact-items">
+          <button class="footer-btn-link" onclick="copyEmailToClipboard('aaronamini@gmail.com')">
+            <i class="fa-regular fa-envelope"></i> aaronamini@gmail.com
+            <span style="font-size: 11px; color: var(--gold-primary); font-weight: 700;">(Click to Copy)</span>
+          </button>
+          <a href="https://github.com/aaronbca25-create" target="_blank" class="footer-btn-link">
+            <i class="fa-brands fa-github"></i> github.com/aaronbca25-create
+          </a>
+          <a href="https://linkedin.com/in/aaron-amini" target="_blank" class="footer-btn-link">
+            <i class="fa-brands fa-linkedin-in"></i> linkedin.com/in/aaron-amini
+          </a>
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- RIGHT COLUMN: SIDEBAR DETAILS -->
+    <aside class="sidebar-wrapper">
+
+      <!-- 1. EDUCATION (WITH INTERNATIONAL DETAILS) -->
+      <section class="royal-side-card" id="education">
+        <h3 class="side-card-title">
+          <span class="gold-accent-dot"></span> 1. Education Journey
+        </h3>
+
+        <!-- University -->
+        <div class="edu-journey-item">
+          <div class="gold-circle-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div class="edu-content">
+            <h5>University Education</h5>
+            <div class="degree">BCA (Bachelor of Computer Applications)</div>
+            <div class="location">MVN University, Palwal &bull; India</div>
+            <span class="year-chip">2024 &ndash; 2027 (Final Year)</span>
+          </div>
+        </div>
+
+        <!-- Matriculation -->
+        <div class="edu-journey-item">
+          <div class="gold-circle-badge">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div class="edu-content">
+            <h5>Matriculation (Secondary)</h5>
+            <div class="degree">Kraaifontein High School</div>
+            <div class="location">Scotsdene, Cape Town &bull; South Africa</div>
+            <span class="year-chip">2023 Matriculated</span>
+          </div>
+        </div>
+
+        <!-- Primary School -->
+        <div class="edu-journey-item">
+          <div class="gold-circle-badge">
+            <i class="fa-solid fa-house-chimney"></i>
+          </div>
+          <div class="edu-content">
+            <h5>Primary Education</h5>
+            <div class="degree">Chitsere Primary School</div>
+            <div class="location">Mbare, Harare &bull; Zimbabwe</div>
+            <span class="year-chip">Completed 2018</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CERTIFICATION -->
+      <section class="royal-side-card" id="certification">
+        <div class="cert-heading-row">
+          <div class="gold-circle-badge">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div>
+            <h3 class="side-card-title" style="margin-bottom: 2px;">2. Certification</h3>
+            <span style="font-size: 11.5px; color: var(--gold-primary); font-weight: 700;">Verified Credentials</span>
+          </div>
+        </div>
+
+        <ul class="cert-list-gold">
+          <li class="cert-item-gold">
+            <strong>Java Programming Lab (CAP-204-24)</strong>
+            <span>MVN University Department of CS</span>
+          </li>
+          <li class="cert-item-gold">
+            <strong>Web Development (HTML, CSS, JS)</strong>
+            <span>FreeCodeCamp &bull; Online Verified</span>
+          </li>
+          <li class="cert-item-gold">
+            <strong>Python Basics Course</strong>
+            <span>Online Course Specialization</span>
+          </li>
+          <li class="cert-item-gold">
+            <strong>Data Visualization &amp; Analytics</strong>
+            <span>Business Intelligence Lab</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. RESUME -->
+      <section class="royal-side-card" id="resume">
+        <div class="cert-heading-row">
+          <div class="gold-circle-badge">
+            <i class="fa-regular fa-file-pdf"></i>
+          </div>
+          <div>
+            <h3 class="side-card-title" style="margin-bottom: 2px;">3. Curriculum Vitae</h3>
+            <span style="font-size: 11.5px; color: var(--gold-primary); font-weight: 700;">Official Document</span>
+          </div>
+        </div>
+
+        <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px;">
+          Download my comprehensive resume detailing education, technical coursework, coding projects, and contact info.
+        </p>
+
+        <a href="Aaron_Amini_CV_With_Photo_Placeholder.pdf" download="Aaron_Amini_CV.pdf" class="btn-download-cv-gold" onclick="showGoldToast('Downloading Aaron Amini CV (PDF)...')">
+          <i class="fa-solid fa-download"></i> Download Resume (PDF)
+        </a>
+        <div style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 10px;">
+          File: Aaron_Amini_CV.pdf &bull; 1.2 MB
+        </div>
+      </section>
+
+    </aside>
+
+  </div>
+
+  <!-- INTERACTIVE MODAL: CALCULATOR -->
+  <div class="modal-backdrop" id="calcModal" onclick="handleBackdropClick(event)">
+    <div class="calc-gold-box">
+      <div class="calc-modal-top">
+        <h4><i class="fa-solid fa-calculator" style="color: #ffd700;"></i> Interactive Calculator</h4>
+        <button class="btn-close-calc" onclick="closeCalcEngine()">&times;</button>
+      </div>
+      
+      <div class="calc-lcd" id="calcScreen">0</div>
+      
+      <div class="calc-grid">
+        <button class="calc-btn del-btn" onclick="clearCalculator()">C</button>
+        <button class="calc-btn del-btn" onclick="backspaceCalculator()">&larr;</button>
+        <button class="calc-btn op" onclick="appendOp('%')">%</button>
+        <button class="calc-btn op" onclick="appendOp('/')">&divide;</button>
+
+        <button class="calc-btn" onclick="appendDigit('7')">7</button>
+        <button class="calc-btn" onclick="appendDigit('8')">8</button>
+        <button class="calc-btn" onclick="appendDigit('9')">9</button>
+        <button class="calc-btn op" onclick="appendOp('*')">&times;</button>
+
+        <button class="calc-btn" onclick="appendDigit('4')">4</button>
+        <button class="calc-btn" onclick="appendDigit('5')">5</button>
+        <button class="calc-btn" onclick="appendDigit('6')">6</button>
+        <button class="calc-btn op" onclick="appendOp('-')">&minus;</button>
+
+        <button class="calc-btn" onclick="appendDigit('1')">1</button>
+        <button class="calc-btn" onclick="appendDigit('2')">2</button>
+        <button class="calc-btn" onclick="appendDigit('3')">3</button>
+        <button class="calc-btn op" onclick="appendOp('+')">+</button>
+
+        <button class="calc-btn" onclick="appendDigit('0')">0</button>
+        <button class="calc-btn" onclick="appendDigit('.')">.</button>
+        <button class="calc-btn eq-btn" onclick="calculateResult()">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="gold-toast" id="goldToast">
+    <i class="fa-solid fa-crown" style="color: #ffd700;"></i>
+    <span id="toastText">Notification message</span>
+  </div>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // Theme Switcher (Dark Imperial Gold <-> Light Royal Gold)
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun" style="color:#ffd700"></i>';
+      showGoldToast(isDark ? 'Switched to Ivory Gold Theme' : 'Switched to Midnight Imperial Gold Theme');
+    });
+
+    // Toast Functionality
+    function showGoldToast(message) {
+      const toast = document.getElementById('goldToast');
+      document.getElementById('toastText').innerText = message;
+      toast.classList.add('active');
+      setTimeout(() => toast.classList.remove('active'), 3200);
+    }
+
+    function copyEmailToClipboard(email) {
+      navigator.clipboard.writeText(email).then(() => {
+        showGoldToast('Copied to clipboard: ' + email);
+      }).catch(() => {
+        showGoldToast('Email: ' + email);
+      });
+    }
+
+    // Modal & Calculator Controls
+    let currentCalc = '0';
+    const screen = document.getElementById('calcScreen');
+
+    function openCalcEngine() {
+      document.getElementById('calcModal').classList.add('active');
+    }
+
+    function closeCalcEngine() {
+      document.getElementById('calcModal').classList.remove('active');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'calcModal') {
+        closeCalcEngine();
+      }
+    }
+
+    function appendDigit(d) {
+      if (currentCalc === '0' && d !== '.') {
+        currentCalc = d;
+      } else {
+        currentCalc += d;
+      }
+      screen.innerText = currentCalc;
+    }
+
+    function appendOp(op) {
+      const last = currentCalc.slice(-1);
+      if (['+', '-', '*', '/', '%'].includes(last)) {
+        currentCalc = currentCalc.slice(0, -1) + op;
+      } else {
+        currentCalc += op;
+      }
+      screen.innerText = currentCalc;
+    }
+
+    function clearCalculator() {
+      currentCalc = '0';
+      screen.innerText = currentCalc;
+    }
+
+    function backspaceCalculator() {
+      currentCalc = currentCalc.length > 1 ? currentCalc.slice(0, -1) : '0';
+      screen.innerText = currentCalc;
+    }
+
+    function calculateResult() {
+      try {
+        const sanitized = currentCalc.replace(/[^0-9+\-*/.%]/g, '');
+        const res = Function('"use strict";return (' + sanitized + ')')();
+        currentCalc = String(Number(res.toFixed(4)));
+        screen.innerText = currentCalc;
+        showGoldToast('Result: ' + currentCalc);
+      } catch (err) {
+        screen.innerText = 'Error';
+        setTimeout(() => clearCalculator(), 1000);
+      }
+    }
+  </script>
+
+</body>
+</html>

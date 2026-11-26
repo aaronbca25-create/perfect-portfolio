@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaron Amini - Portfolio (Sample Match)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding: 30px 20px;
+      line-height: 1.5;
+    }
+
+    .portfolio-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* LEFT MAIN COLUMN */
+    .main-portfolio {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+      border: 1px solid #edf2f7;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: #111827;
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .brand span {
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .btn-contact {
+      background-color: #2563eb;
+      color: #ffffff !important;
+      padding: 8px 22px;
+      border-radius: 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-contact:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      padding: 50px 36px 45px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      background: #ffffff;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .hero-greeting {
+      font-size: 17px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: #2563eb;
+    }
+
+    .hero-role {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 11px 26px;
+      border-radius: 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #2563eb;
+      border: 1.5px solid #2563eb;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .hero-avatar {
+      position: relative;
+      flex-shrink: 0;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+      border-radius: 50%;
+    }
+
+    /* SKILLS SECTION */
+    .section-container {
+      padding: 10px 36px 36px 36px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 6px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+      border-color: #93c5fd;
+    }
+
+    .skill-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-icon img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .skill-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      text-align: center;
+    }
+
+    /* PROJECTS SECTION */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    }
+
+    .project-preview {
+      width: 100%;
+      height: 135px;
+      background-color: #0f172a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .project-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ptag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2.5px 8px;
+      border-radius: 12px;
+    }
+
+    .ptag-html { background: #e0f2fe; color: #0284c7; }
+    .ptag-css { background: #e0f2fe; color: #0284c7; }
+    .ptag-js { background: #fef3c7; color: #d97706; }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+    }
+
+    .project-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s ease;
+    }
+
+    .project-link:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .project-link.gh {
+      color: #1e293b;
+    }
+
+    .project-link.gh:hover {
+      color: #0f172a;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #111827;
+      color: #ffffff;
+      padding: 24px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .footer-sub {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-link-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link-item:hover {
+      color: #38bdf8;
+    }
+
+    .footer-link-item i {
+      width: 14px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* RIGHT SIDEBAR COLUMN */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sidebar-group-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+      border: 1px solid #edf2f7;
+    }
+
+    /* Education Item */
+    .edu-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+    }
+
+    .edu-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #e0f2fe;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .edu-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .edu-text .degree {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 2px;
+    }
+
+    .edu-text .school {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .edu-text .year {
+      font-size: 11px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    /* Certification Card */
+    .cert-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cert-heading-row h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cert-items-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 6px;
+    }
+
+    .cert-items-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .cert-items-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      background-color: #2563eb;
+      border-radius: 50%;
+    }
+
+    .cert-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+
+    .cert-issuer {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    /* Resume Card */
+    .resume-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .resume-heading-row h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .resume-text {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .btn-download-pdf {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: #111827;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-download-pdf:hover {
+      background-color: #1f2937;
+    }
+
+    .filesize-note {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 1024px) {
+      .portfolio-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+      .navbar {
+        padding: 14px 18px;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .hero-section {
+        flex-direction: column-reverse;
+        padding: 24px 18px;
+        text-align: center;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-container {
+        padding: 10px 18px 24px 18px;
+      }
+      .footer {
+        padding: 20px 18px;
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="portfolio-wrapper">
+
+    <!-- LEFT COLUMN: MAIN PORTFOLIO -->
+    <div class="main-portfolio">
+      
+      <!-- NAVIGATION -->
+      <nav class="navbar">
+        <a href="#" class="brand">Aaron <span>Amini</span></a>
+        <div class="nav-links">
+          <a href="#">Home</a>
+          <a href="#education">Education</a>
+          <a href="#certification">Certification</a>
+          <a href="#projects">Projects</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact" class="btn-contact">Contact</a>
+        </div>
+      </nav>
+
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="hero-greeting">Hi, I'm</p>
+          <h1 class="hero-title">Aaron <span>Amini</span></h1>
+          <p class="hero-role">BCA Student | Aspiring Front-End Developer</p>
+          <p class="hero-desc">
+            I build responsive websites and interactive web applications using HTML, CSS, JavaScript and more.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">View My Projects</a>
+            <a href="#resume" class="btn-secondary">Download Resume</a>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <img src="aa.jpeg" alt="Aaron Amini">
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section class="section-container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-grid">
+          
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML">
+            </div>
+            <span class="skill-name">HTML</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.simpleicons.org/css/1572B6" alt="CSS">
+            </div>
+            <span class="skill-name">CSS</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
+            </div>
+            <span class="skill-name">JavaScript</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python">
+            </div>
+            <span class="skill-name">Python</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+            </div>
+            <span class="skill-name">Java</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
+            </div>
+            <span class="skill-name">SQL</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.simpleicons.org/git/F05032" alt="Git">
+            </div>
+            <span class="skill-name">Git</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.simpleicons.org/github/181717" alt="GitHub">
+            </div>
+            <span class="skill-name">GitHub</span>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">
+              <img src="https://cdn.simpleicons.org/powerbi/F2C811" alt="Power BI">
+            </div>
+            <span class="skill-name">Power BI</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="section-container" id="projects">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+          
+          <!-- PROJECT 1: CALCULATOR -->
+          <div class="project-card">
+            <div class="project-preview">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#1e293b"/>
+                <!-- Calculator body -->
+                <rect x="95" y="16" width="130" height="148" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                <!-- Screen -->
+                <rect x="107" y="28" width="106" height="32" rx="6" fill="#1e293b"/>
+                <text x="203" y="51" fill="#f8fafc" font-family="'Plus Jakarta Sans', monospace" font-size="16" font-weight="700" text-anchor="end">0</text>
+                <!-- Keypad -->
+                <g fill="#334155">
+                  <rect x="107" y="68" width="22" height="18" rx="4"/><rect x="135" y="68" width="22" height="18" rx="4"/><rect x="163" y="68" width="22" height="18" rx="4"/><rect x="191" y="68" width="22" height="18" rx="4" fill="#3b82f6"/>
+                  <rect x="107" y="91" width="22" height="18" rx="4"/><rect x="135" y="91" width="22" height="18" rx="4"/><rect x="163" y="91" width="22" height="18" rx="4"/><rect x="191" y="91" width="22" height="18" rx="4" fill="#3b82f6"/>
+                  <rect x="107" y="114" width="22" height="18" rx="4"/><rect x="135" y="114" width="22" height="18" rx="4"/><rect x="163" y="114" width="22" height="18" rx="4"/><rect x="191" y="114" width="22" height="18" rx="4" fill="#3b82f6"/>
+                  <rect x="107" y="137" width="50" height="18" rx="4"/><rect x="163" y="137" width="22" height="18" rx="4"/><rect x="191" y="137" width="22" height="18" rx="4" fill="#10b981"/>
+                </g>
+              </svg>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Calculator</h3>
+              <p class="project-desc">
+                A responsive calculator built with HTML, CSS and JavaScript. Supports basic operations and keyboard input.
+              </p>
+              <div class="project-tags">
+                <span class="ptag ptag-html">HTML</span>
+                <span class="ptag ptag-css">CSS</span>
+                <span class="ptag ptag-js">JavaScript</span>
+              </div>
+              <div class="project-footer">
+                <a href="#" class="project-link">&rarr; Live Demo</a>
+                <a href="#" class="project-link gh"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2: LANDING PAGE -->
+          <div class="project-card">
+            <div class="project-preview">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="sampleSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b132b"/>
+                    <stop offset="60%" stop-color="#1c2541"/>
+                    <stop offset="100%" stop-color="#3a506b"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#sampleSky)"/>
+                <!-- Mountains -->
+                <polygon points="0,180 80,110 160,150 250,95 320,180" fill="#1c2541" opacity="0.9"/>
+                <polygon points="60,180 150,130 220,165 300,120 320,180" fill="#0b132b"/>
+                <text x="32" y="65" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16">Build Something</text>
+                <text x="32" y="85" fill="#93c5fd" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16">Great</text>
+                <rect x="32" y="102" width="70" height="20" rx="10" fill="#2563eb"/>
+                <text x="67" y="115" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" text-anchor="middle">Subscribe</text>
+              </svg>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Landing Page</h3>
+              <p class="project-desc">
+                A simple and responsive landing page with a clean design and smooth layout.
+              </p>
+              <div class="project-tags">
+                <span class="ptag ptag-html">HTML</span>
+                <span class="ptag ptag-css">CSS</span>
+                <span class="ptag ptag-js">JavaScript</span>
+              </div>
+              <div class="project-footer">
+                <a href="#" class="project-link">&rarr; Live Demo</a>
+                <a href="#" class="project-link gh"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: TALENT UT -->
+          <div class="project-card">
+            <div class="project-preview">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="180" fill="#090e17"/>
+                <g transform="translate(132, 45)">
+                  <!-- T -->
+                  <path d="M0 0 L26 0 L26 8 L17 8 L17 46 L9 46 L9 8 L0 8 Z" fill="#2563eb"/>
+                  <!-- U -->
+                  <path d="M22 0 L30 0 L30 32 C30 42 36 46 44 46 C52 46 58 42 58 32 L58 0 L66 0 L66 32 C66 47 56 53 44 53 C32 53 22 47 22 32 Z" fill="#38bdf8"/>
+                </g>
+                <text x="160" y="132" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="0.5">Talent Utilizer</text>
+              </svg>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Talent UT</h3>
+              <p class="project-desc">
+                A web platform built to connect talent with opportunities.
+              </p>
+              <div class="project-tags">
+                <span class="ptag ptag-html">HTML</span>
+                <span class="ptag ptag-css">CSS</span>
+                <span class="ptag ptag-js">JavaScript</span>
+              </div>
+              <div class="project-footer">
+                <a href="#" class="project-link">&rarr; Live Demo</a>
+                <a href="#" class="project-link gh"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer" id="contact">
+        <div class="footer-left">
+          <h3 class="footer-heading">Get In Touch</h3>
+          <p class="footer-sub">Feel free to reach out for opportunities, collaborations or just to say hello!</p>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:aaronamini@gmail.com" class="footer-link-item">
+            <i class="fa-regular fa-envelope"></i> aaronamini@gmail.com
+          </a>
+          <a href="https://github.com/aaronbca25-create" target="_blank" class="footer-link-item">
+            <i class="fa-brands fa-github"></i> github.com/aaronbca25-create
+          </a>
+          <a href="https://linkedin.com/in/aaron-amini" target="_blank" class="footer-link-item">
+            <i class="fa-brands fa-linkedin-in"></i> linkedin.com/in/aaron-amini
+          </a>
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR COLUMN -->
+    <aside class="sidebar-column">
+
+      <!-- 1. EDUCATION -->
+      <div id="education">
+        <h3 class="sidebar-group-title">1. Education</h3>
+        <div class="sidebar-card">
+          
+          <div class="edu-row">
+            <div class="badge-icon">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="edu-text">
+              <h4>Education</h4>
+              <p class="degree">BCA (Bachelor of Computer Applications)</p>
+              <p class="school">MVN University, India</p>
+              <span class="year">2024 &ndash; 2027 (Final Year)</span>
+            </div>
+          </div>
+
+          <div class="edu-row">
+            <div class="badge-icon">
+              <i class="fa-solid fa-school"></i>
+            </div>
+            <div class="edu-text">
+              <h4>Matriculation</h4>
+              <p class="school">Kraaifontein High School, South Africa</p>
+              <span class="year">2023</span>
+            </div>
+          </div>
+
+          <div class="edu-row">
+            <div class="badge-icon">
+              <i class="fa-solid fa-house"></i>
+            </div>
+            <div class="edu-text">
+              <h4>Primary Education</h4>
+              <p class="school">Chitsere Primary School, Zimbabwe</p>
+              <span class="year">2018</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. CERTIFICATION -->
+      <div id="certification">
+        <h3 class="sidebar-group-title">2. Certification</h3>
+        <div class="sidebar-card">
+          
+          <div class="cert-heading-row">
+            <div class="badge-icon">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <h4>Certification</h4>
+          </div>
+
+          <ul class="cert-items-list">
+            <li>
+              <div class="cert-name">Java Programming Lab (CAP-204-24)</div>
+              <div class="cert-issuer">MVN University</div>
+            </li>
+            <li>
+              <div class="cert-name">Web Development (HTML, CSS, JS)</div>
+              <div class="cert-issuer">Online Course (FreeCodeCamp)</div>
+            </li>
+            <li>
+              <div class="cert-name">Python Basics</div>
+              <div class="cert-issuer">Online Course</div>
+            </li>
+            <li>
+              <div class="cert-name">Data Visualization</div>
+              <div class="cert-issuer">Online Course</div>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+
+      <!-- 3. RESUME -->
+      <div id="resume">
+        <h3 class="sidebar-group-title">3. Resume</h3>
+        <div class="sidebar-card">
+          
+          <div class="resume-heading-row">
+            <div class="badge-icon">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+            <h4>My Resume</h4>
+          </div>
+
+          <p class="resume-text">
+            Download my detailed resume with education, experience, skills and achievements.
+          </p>
+
+          <a href="#" class="btn-download-pdf">
+            <i class="fa-solid fa-download"></i> Download Resume (PDF)
+          </a>
+          <p class="filesize-note">File size: 1.2 MB</p>
+
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+</body>
+</html>
