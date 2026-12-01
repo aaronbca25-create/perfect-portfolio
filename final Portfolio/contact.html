@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Talent Utilizer (TU)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="talent_utiliser.css">
+</head>
+<body>
+  <header class="tu-header">
+    <div class="tu-header-inner">
+      <a href="talent_utiliser.html" class="brand-cluster">
+        <div class="logo-frame"><img src="tulogo.png" alt="Talent Utilizer Logo"></div>
+        <div class="brand-text">
+          <h1>Talent Utilizer (TU)</h1>
+          <span>Connect With Aaron Amini</span>
+        </div>
+      </a>
+      <nav class="tu-nav">
+        <a href="talent_utiliser.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="top 3.html">Top 3</a>
+      </nav>
+      <a href="index.html" class="portfolio-back-btn"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="studio-grid">
+      <div class="info-card">
+        <h3><i class="fa-solid fa-address-card"></i> Manager &amp; Founder Details</h3>
+        <p><strong>Manager / Head Author:</strong> Mr. Aaron Amini</p>
+        <p><strong>Phone:</strong> +91 7056343935</p>
+        <p><strong>Email:</strong> <a href="mailto:aminiaaron41@gmail.com" style="color: var(--gold-primary);">aminiaaron41@gmail.com</a></p>
+        <p><strong>Location:</strong> Delhi, India</p>
+        <div class="hero-cta-row" style="margin-top: 12px;">
+          <a href="https://www.linkedin.com/in/aaron-amini-2416012a3" target="_blank" class="btn-join">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://github.com/aaronbca25-create" target="_blank" class="btn-join">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+
+      <form class="studio-panel" onsubmit="event.preventDefault(); document.getElementById('c-status').textContent='Message received! Thank you for connecting with Talent Utilizer.'; this.reset();">
+        <h3 style="color: var(--text-heading); font-family: var(--font-serif); font-size: 1.4rem;">Send a Direct Note</h3>
+        <input type="text" class="tu-input" placeholder="Your Full Name" required>
+        <input type="email" class="tu-input" placeholder="Your Email Address" required>
+        <textarea class="tu-textarea" style="min-height: 130px;" placeholder="Share your collaboration idea, submission inquiry, or feedback..." required></textarea>
+        <button type="submit" class="btn-primary" style="justify-content: center;">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+        <p id="c-status" style="color: var(--emerald); font-size: 0.9rem; font-weight: 700;"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="tu-footer">
+    <p>&copy; 2026 AARON AMINI • Talent Utilizer (TU). All rights reserved.</p>
+  </footer>
+</body>
+</html>

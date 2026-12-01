@@ -1,64 +1,487 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
-	<title>Talent Utilizer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent Utilizer (TU) | Literary Arts, Youth Aptitude & Community</title>
 
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-	<link rel="stylesheet" type="text/css" href="talent_utiliser.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="talent_utiliser.css">
 </head>
 <body>
-	<!-- Menu will not be affected by body styles -->
 
-	<div class="menu_container">
-		<div class="logo">
-			<img src="tulogo.png" alt="MY LOGO" class="logo">
-		</div>
+  <!-- LIVE ANNOUNCEMENT TICKER -->
+  <div class="ticker-bar" aria-label="Community announcements">
+    <span class="ticker-badge"><i class="fa-solid fa-bolt"></i> Live Hub</span>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track">
+        <span>Start today — all you need is to start.</span>
+        <span>Weekly Metaphor Challenge is open (+75 XP reward).</span>
+        <span>New in Top Collection: "The Boy Who Never Quit", "The Seed of Greatness" &amp; Aaron Amini's "For a Moment".</span>
+        <span>Use the Writer's Studio to analyze figurative craft &amp; publish live.</span>
+        <span>Start today — all you need is to start.</span>
+        <span>Weekly Metaphor Challenge is open (+75 XP reward).</span>
+        <span>New in Top Collection: "The Boy Who Never Quit", "The Seed of Greatness" &amp; Aaron Amini's "For a Moment".</span>
+        <span>Use the Writer's Studio to analyze figurative craft &amp; publish live.</span>
+      </div>
+    </div>
+  </div>
 
-		<div class="right">
-			<div class="top">
-				<h1>Talent Utilizer(TU)</h1>
-				<h1><marquee>Start today, all you need is to start</marquee></h1>
-			</div>
-			<hr class="menu_hr">
-			<div class="bottom">
-				<a href="talent_utiliser.html">Home</a>
-				<a href="about.html">About</a>
-				<a href="services.html">Services</a>
-				<a href="contact.html">Contact</a>
-			</div>
-		</div>
-	</div>
+  <!-- STICKY HEADER -->
+  <header class="tu-header">
+    <div class="tu-header-inner">
+      <a href="#top" class="brand-cluster">
+        <div class="logo-frame">
+          <img src="tulogo.png" alt="Talent Utilizer Logo">
+        </div>
+        <div class="brand-text">
+          <h1>Talent Utilizer (TU)</h1>
+          <span>Literary Arts &amp; Youth Aptitude</span>
+        </div>
+      </a>
 
-	<p onmouseover="this.style.color='red';" onmouseout="this.style.color='navy';">
-		l won't ignore the sweetness brought by the art of beautiful literature.<br>
-		Figurative language connect you deep.<br>Making use of synonyms, metaphores and other figures of speech<br>
-		These applications can make a piece of writing distinct,<br> rich ,engaging the reader emotinally ,exciting,building imagery.
-		<br>Thats our goal here to let the world witnesss our  fasinating writing and improve our aptitude<br>
-	</p>
-	<div class="container">
-		<button onclick="window.location.href='top 3.html';">
-			explore some of our top collection
-		</button>
-</div>
-	<div class="container1">
-		<iframe src="Motivational story.html"></iframe>
-		<iframe src="Motivational Story2.html"></iframe>
-	</div>
-	<div class="pre_footer">
-		<div class="top">
-		<div class="heading"><h1>Active Community</h1></div>
-			</div>
-		<div class="bottom">
-		<div class="about"><h2>JOIN YOUR GROUP</h2><a href="">Choose Your Group</a></div>
-		<div class="about"><h2>Challenge Section</h2><a href="">View Challenges</a></div>
-		<div class="about"><h2>Discussion Forum</h2><a href="">Join the Conversation</a></div>
-        <div class="about"><h2> TU Legends Section</h2><a href="">TU TOP LEGENDS</a></div>
-		</div>
-	</div>
-	<div class="footer">
-		<h3>© 2025 AARON AMINI. All rights reserved.</h3>
-	</div>
+      <nav class="tu-nav" aria-label="Primary navigation">
+        <a href="#top" class="active">Home</a>
+        <a href="#collection">Top Collection</a>
+        <a href="#studio">Writer's Studio</a>
+        <a href="#community">Community</a>
+        <a href="#about-services-contact">About &amp; Contact</a>
+      </nav>
 
+      <div class="header-actions">
+        <div class="xp-pill" title="Your live writer experience points">
+          <i class="fa-solid fa-award"></i>
+          <span id="user-xp-display">120 XP</span>
+          <span id="user-rank-display" style="color: var(--text-muted); font-weight: 600;">• Rising Pen</span>
+        </div>
+        <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark / Light Reading Mode" aria-label="Toggle theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <a href="index.html" class="portfolio-back-btn" title="Return to Aaron Amini's Portfolio">
+          <i class="fa-solid fa-arrow-left"></i> Portfolio
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero-stage">
+      <div>
+        <div class="hero-eyebrow">
+          <i class="fa-solid fa-feather-pointed"></i> Unwind Aptitude • Reveal Potential
+        </div>
+        <h2 class="hero-title">
+          Where <span class="gold-highlight">Figurative Craft</span> Meets Youth Talent.
+        </h2>
+        <div class="manifesto-card">
+          I won't ignore the sweetness brought by the art of beautiful literature.
+          <strong>Figurative language connects you deep</strong> — making use of synonyms, metaphors, and vivid figures of speech.
+          These applications make a piece of writing distinct and rich, engaging the reader emotionally, exciting the mind, and building lasting imagery.
+          That is our goal here: to let the world witness fascinating writing and sharpen our aptitude together.
+        </div>
+        <div class="hero-cta-row">
+          <a href="#collection" class="btn-primary">
+            <i class="fa-solid fa-book-open"></i> Explore Top Collection
+          </a>
+          <a href="#studio" class="btn-secondary">
+            <i class="fa-solid fa-pen-nib"></i> Open Writer's Studio
+          </a>
+          <a href="#community" class="btn-secondary">
+            <i class="fa-solid fa-users"></i> Join Active Community
+          </a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE FIGURATIVE LANGUAGE SPOTLIGHT -->
+      <aside class="craft-spotlight" aria-label="Interactive Figurative Language Explorer">
+        <div class="craft-spotlight-header">
+          <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Figurative Craft Explorer</h2>
+          <span style="font-size: 0.75rem; color: #94a3b8;">Tap a device</span>
+        </div>
+        <div class="device-pills" id="device-pills">
+          <button class="device-pill active" data-device="metaphor">Metaphor</button>
+          <button class="device-pill" data-device="simile">Simile</button>
+          <button class="device-pill" data-device="imagery">Imagery</button>
+          <button class="device-pill" data-device="personification">Personification</button>
+          <button class="device-pill" data-device="alliteration">Alliteration</button>
+        </div>
+        <div class="device-preview" id="device-preview">
+          <div class="device-preview-label">Metaphor • Direct Comparison</div>
+          <div class="device-preview-quote">"Consistency is the quiet architect of every towering dream."</div>
+          <div class="device-preview-note">Blends two distinct ideas directly without "like" or "as" to forge immediate emotional resonance.</div>
+        </div>
+        <div class="hero-stats-strip">
+          <div class="stat-mini">
+            <strong id="stat-stories-count">4</strong>
+            <span>Featured Works</span>
+          </div>
+          <div class="stat-mini">
+            <strong id="stat-writers-count">148</strong>
+            <span>Active Writers</span>
+          </div>
+          <div class="stat-mini">
+            <strong id="stat-challenges-count">3</strong>
+            <span>Live Challenges</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TOP COLLECTION & STORY SHOWCASE -->
+    <section class="section-block" id="collection">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Curated Literary Archive</div>
+          <h2 class="section-title">Top Collection &amp; Community Stories</h2>
+          <p class="section-subtitle">
+            Read inspirational classics and original pieces by Aaron Amini, bookmark favorites, or open the classic multi-frame gallery.
+          </p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <div class="filter-row" id="story-filters">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="Motivational">Motivational</button>
+            <button class="filter-chip" data-filter="Poetry">Poetry</button>
+            <button class="filter-chip" data-filter="Fiction">Fiction</button>
+            <button class="filter-chip" data-filter="bookmarked">Bookmarked</button>
+          </div>
+          <a href="top 3.html" class="portfolio-back-btn" title="Open Classic Top 3 Showcase Page">
+            <i class="fa-solid fa-layer-group"></i> Top 3 Showcase
+          </a>
+        </div>
+      </div>
+
+      <div class="stories-grid" id="stories-grid">
+        <!-- Populated dynamically by talent_utiliser.js -->
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WRITER'S STUDIO & APTITUDE ANALYZER -->
+    <section class="section-block" id="studio">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Live Creation Engine</div>
+          <h2 class="section-title">Writer's Studio &amp; Aptitude Analyzer</h2>
+          <p class="section-subtitle">
+            Draft your piece below. Watch real-time figurative richness metrics, swap plain words for vivid synonyms, and publish straight to the TU Collection.
+          </p>
+        </div>
+        <button class="btn-primary" id="generate-spark-btn">
+          <i class="fa-solid fa-dice"></i> Generate Writing Spark
+        </button>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-panel">
+          <div class="spark-banner">
+            <div>
+              <strong style="color: var(--gold-primary); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Active Writing Prompt</strong>
+              <div id="studio-prompt-text">Describe a quiet morning turning into an unexpected breakthrough — include at least one metaphor and one sensory image.</div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <input type="text" id="draft-title" class="tu-input" placeholder="Piece Title (e.g., Echoes of Dawn)">
+            <input type="text" id="draft-author" class="tu-input" placeholder="Author Name (default: Guest Writer)">
+          </div>
+
+          <div class="form-row-2">
+            <select id="draft-genre" class="tu-select">
+              <option value="Motivational">Category: Motivational</option>
+              <option value="Poetry">Category: Poetry</option>
+              <option value="Fiction">Category: Fiction</option>
+            </select>
+            <button type="button" class="btn-join" id="load-sample-btn">
+              <i class="fa-solid fa-wand-sparkles"></i> Insert Literary Starter
+            </button>
+          </div>
+
+          <textarea id="draft-body" class="tu-textarea" placeholder="Begin writing here... Try using vivid metaphors, 'like' or 'as' similes, and sensory verbs."></textarea>
+
+          <div class="studio-toolbar">
+            <span style="font-size: 0.82rem; color: var(--text-muted);">
+              <i class="fa-solid fa-circle-check" style="color: var(--emerald);"></i> Publishing awards <strong style="color: var(--gold-primary);">+50 XP</strong> and updates the TU Legends board.
+            </span>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="action-icon-btn" id="clear-draft-btn">Clear</button>
+              <button type="button" class="btn-primary" id="publish-draft-btn">
+                <i class="fa-solid fa-paper-plane"></i> Publish to TU
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="analyzer-panel">
+          <h3 style="font-size: 1.05rem; color: var(--text-heading); display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-gauge-high" style="color: var(--gold-primary);"></i> Live Aptitude Analyzer
+          </h3>
+
+          <div class="meter-card">
+            <div class="meter-grid">
+              <div class="meter-box">
+                <strong id="metric-words">0</strong>
+                <span>Words</span>
+              </div>
+              <div class="meter-box">
+                <strong id="metric-sentences">0</strong>
+                <span>Sentences</span>
+              </div>
+              <div class="meter-box">
+                <strong id="metric-devices">0</strong>
+                <span>Craft Signals</span>
+              </div>
+            </div>
+            <div class="richness-bar-bg">
+              <div class="richness-bar-fill" id="richness-fill"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+              <span style="color: var(--text-muted);">Figurative Richness</span>
+              <strong id="richness-label" style="color: var(--gold-primary);">Ready to Craft</strong>
+            </div>
+          </div>
+
+          <div class="meter-card">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-heading); margin-bottom: 10px;">
+              <i class="fa-solid fa-sparkles" style="color: var(--gold-primary);"></i> Power-Word Synonym Booster (Click to Insert)
+            </div>
+            <div class="synonym-chips">
+              <div class="synonym-row">
+                <span>Instead of <strong>"good"</strong>:</span>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button class="syn-btn" data-word="radiant">radiant</button>
+                  <button class="syn-btn" data-word="resplendent">resplendent</button>
+                  <button class="syn-btn" data-word="exemplary">exemplary</button>
+                </div>
+              </div>
+              <div class="synonym-row">
+                <span>Instead of <strong>"hard"</strong>:</span>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button class="syn-btn" data-word="relentless">relentless</button>
+                  <button class="syn-btn" data-word="formidable">formidable</button>
+                  <button class="syn-btn" data-word="unyielding">unyielding</button>
+                </div>
+              </div>
+              <div class="synonym-row" style="border-bottom: none; padding-bottom: 0;">
+                <span>Instead of <strong>"fast"</strong>:</span>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button class="syn-btn" data-word="fleeting">fleeting</button>
+                  <button class="syn-btn" data-word="meteoric">meteoric</button>
+                  <button class="syn-btn" data-word="electric">electric</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACTIVE COMMUNITY HUB -->
+    <section class="section-block" id="community">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Interactive Youth Network</div>
+          <h2 class="section-title">Active Community</h2>
+          <p class="section-subtitle">
+            Join a literary guild, enter weekly writing challenges, exchange craft advice in the forum, and climb the TU Legends leaderboard.
+          </p>
+        </div>
+      </div>
+
+      <div class="community-shell">
+        <div class="community-tabs" role="tablist">
+          <button class="comm-tab-btn active" data-tab="groups" role="tab">
+            <strong><i class="fa-solid fa-people-group"></i> Join Your Group</strong>
+            <span>4 active literary guilds</span>
+          </button>
+          <button class="comm-tab-btn" data-tab="challenges" role="tab">
+            <strong><i class="fa-solid fa-trophy"></i> Challenge Section</strong>
+            <span>Weekly prompts &amp; XP</span>
+          </button>
+          <button class="comm-tab-btn" data-tab="forum" role="tab">
+            <strong><i class="fa-solid fa-comments"></i> Discussion Forum</strong>
+            <span>Live threads &amp; replies</span>
+          </button>
+          <button class="comm-tab-btn" data-tab="legends" role="tab">
+            <strong><i class="fa-solid fa-crown"></i> TU Legends</strong>
+            <span>Top ranked contributors</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: GROUPS -->
+        <div class="comm-panel active" id="panel-groups">
+          <div class="cards-grid-2" id="guilds-grid"></div>
+        </div>
+
+        <!-- TAB 2: CHALLENGES -->
+        <div class="comm-panel" id="panel-challenges">
+          <div class="cards-grid-2" id="challenges-grid"></div>
+        </div>
+
+        <!-- TAB 3: DISCUSSION FORUM -->
+        <div class="comm-panel" id="panel-forum">
+          <div class="forum-layout">
+            <div class="forum-list" id="forum-list"></div>
+            <form class="guild-card" id="new-thread-form">
+              <h3 style="font-size: 1.05rem; color: var(--text-heading);">
+                <i class="fa-solid fa-plus-circle" style="color: var(--gold-primary);"></i> Start a Conversation
+              </h3>
+              <input type="text" id="thread-author" class="tu-input" placeholder="Your Name" required>
+              <select id="thread-tag" class="tu-select">
+                <option value="Craft & Metaphors">Craft &amp; Metaphors</option>
+                <option value="Story Feedback">Story Feedback</option>
+                <option value="Inspiration">Inspiration</option>
+              </select>
+              <input type="text" id="thread-title" class="tu-input" placeholder="Discussion Title" required>
+              <textarea id="thread-body" class="tu-textarea" style="min-height: 110px;" placeholder="Share a thought, question, or excerpt..." required></textarea>
+              <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Post Thread (+15 XP)
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 4: TU LEGENDS -->
+        <div class="comm-panel" id="panel-legends">
+          <div style="overflow-x: auto;">
+            <table class="legend-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Author</th>
+                  <th>Title / Guild</th>
+                  <th>Works</th>
+                  <th>XP Score</th>
+                </tr>
+              </thead>
+              <tbody id="legends-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT, SERVICES & CONTACT -->
+    <section class="section-block" id="about-services-contact">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Mission &amp; Connection</div>
+          <h2 class="section-title">About, Services &amp; Contact</h2>
+        </div>
+      </div>
+
+      <div class="info-trio">
+        <article class="info-card">
+          <h3><i class="fa-solid fa-compass"></i> About TU</h3>
+          <p style="font-size: 0.92rem;">
+            Although we are few, what we possess is of great impact. We unwind your aptitude and reveal your potential — gathering experts, students, and willing individuals into one purposeful community.
+          </p>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            <strong>Head Author:</strong> Mr. Aaron Amini • Delhi, India
+          </p>
+          <a href="about.html" class="btn-join" style="text-align: center; margin-top: auto;">Open Full About Page</a>
+        </article>
+
+        <article class="info-card">
+          <h3><i class="fa-solid fa-layer-group"></i> TU Services</h3>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check"></i><span>Peer critique &amp; figurative language feedback</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Weekly timed aptitude &amp; storytelling sprints</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Youth literary showcase &amp; Top 3 publication</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Mentor-led guild circles for emerging voices</span></li>
+          </ul>
+          <a href="services.html" class="btn-join" style="text-align: center; margin-top: auto;">Explore Services Page</a>
+        </article>
+
+        <article class="info-card">
+          <h3><i class="fa-solid fa-envelope-open-text"></i> Quick Contact</h3>
+          <form id="contact-quick-form" style="display: flex; flex-direction: column; gap: 10px;">
+            <input type="text" id="contact-name" class="tu-input" placeholder="Your Name" required>
+            <input type="email" id="contact-email" class="tu-input" placeholder="Your Email" required>
+            <input type="text" id="contact-msg" class="tu-input" placeholder="Message for Aaron Amini..." required>
+            <button type="submit" class="btn-primary" style="justify-content: center;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+          <div style="font-size: 0.82rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <a href="mailto:aminiaaron41@gmail.com" style="color: var(--gold-primary);">aminiaaron41@gmail.com</a>
+            <a href="contact.html" style="color: var(--gold-primary);">Full Contact Card →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="tu-footer">
+    <div class="tu-footer-links">
+      <a href="talent_utiliser.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="top 3.html">Top 3 Showcase</a>
+      <a href="index.html">Aaron Amini Portfolio</a>
+    </div>
+    <p>&copy; 2026 AARON AMINI • Talent Utilizer (TU). All rights reserved.</p>
+  </footer>
+
+  <!-- STORY READER MODAL -->
+  <div class="modal-backdrop" id="reader-modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <span class="story-rank-badge" id="modal-story-badge">Featured</span>
+          <h2 id="modal-story-title" style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--text-heading); margin-top: 8px;"></h2>
+          <p id="modal-story-meta" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="icon-btn" id="modal-font-dec" title="Decrease font size">A-</button>
+          <button class="icon-btn" id="modal-font-inc" title="Increase font size">A+</button>
+          <button class="icon-btn" id="modal-close-btn" title="Close reader"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="reader-body" id="modal-story-body"></div>
+      <div id="modal-story-moral" class="reader-quote"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle);">
+        <a id="modal-external-link" href="#" target="_blank" class="btn-join" style="display: none;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Original Story Page
+        </a>
+        <button class="btn-primary" id="modal-finish-read-btn">
+          <i class="fa-solid fa-check-double"></i> Mark Complete (+20 XP)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHALLENGE SUBMISSION MODAL -->
+  <div class="modal-backdrop" id="challenge-modal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-top">
+        <div>
+          <span class="story-rank-badge">Challenge Entry</span>
+          <h2 id="challenge-modal-title" style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--text-heading); margin-top: 8px;"></h2>
+        </div>
+        <button class="icon-btn" id="challenge-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p id="challenge-modal-desc" style="font-size: 0.92rem; color: var(--text-body);"></p>
+      <form id="challenge-submit-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="text" id="challenge-author" class="tu-input" placeholder="Your Pen Name" required>
+        <textarea id="challenge-entry-text" class="tu-textarea" style="min-height: 150px;" placeholder="Write your challenge entry here..." required></textarea>
+        <button type="submit" class="btn-primary" style="justify-content: center;">
+          <i class="fa-solid fa-trophy"></i> Submit Entry (+75 XP)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="talent_utiliser.js"></script>
 </body>
 </html>
